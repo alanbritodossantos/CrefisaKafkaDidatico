@@ -1,0 +1,23 @@
+@CrefisaKafka.Api_HostAddress = http://localhost:5088
+
+GET {{CrefisaKafka.Api_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+POST {{CrefisaKafka.Api_HostAddress}}/api/loan-requests
+Content-Type: application/json
+Idempotency-Key: aula-kafka-001
+
+{
+  "customerName": "Ana Souza",
+  "document": "12345678901",
+  "monthlyIncome": 2500,
+  "requestedAmount": 8000,
+  "installments": 24
+}
+
+###
+
+GET {{CrefisaKafka.Api_HostAddress}}/api/loan-requests
+Accept: application/json

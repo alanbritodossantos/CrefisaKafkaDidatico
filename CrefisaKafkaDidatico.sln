@@ -1,0 +1,67 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{732DF6B3-1BC0-461B-BD7F-CC3F4AD82C11}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend", "backend", "{D98DC45F-5637-451F-B165-451A7225468C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrefisaKafka.Domain", "src\backend\CrefisaKafka.Domain\CrefisaKafka.Domain.csproj", "{E5F6EEA7-ACC1-4B9E-A80D-C2DB6F57F9D8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrefisaKafka.Application", "src\backend\CrefisaKafka.Application\CrefisaKafka.Application.csproj", "{31014B2A-BFFF-4621-A782-16E59C0A3F4B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrefisaKafka.Infrastructure", "src\backend\CrefisaKafka.Infrastructure\CrefisaKafka.Infrastructure.csproj", "{AB877B44-88CF-4094-A1C8-690D723DD94C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrefisaKafka.Api", "src\backend\CrefisaKafka.Api\CrefisaKafka.Api.csproj", "{E5B7F0B9-75CE-41D3-BC07-5C87D406FE2F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrefisaKafka.Worker", "src\backend\CrefisaKafka.Worker\CrefisaKafka.Worker.csproj", "{B4E2A16D-875F-4E2F-9DC1-CB023DF4BB0A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F92669DD-1854-44AA-A0E1-561F6751584E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrefisaKafka.UnitTests", "tests\CrefisaKafka.UnitTests\CrefisaKafka.UnitTests.csproj", "{5C11424F-0B87-4B6B-BF78-C5E9011C0827}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E5F6EEA7-ACC1-4B9E-A80D-C2DB6F57F9D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E5F6EEA7-ACC1-4B9E-A80D-C2DB6F57F9D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E5F6EEA7-ACC1-4B9E-A80D-C2DB6F57F9D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E5F6EEA7-ACC1-4B9E-A80D-C2DB6F57F9D8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{31014B2A-BFFF-4621-A782-16E59C0A3F4B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31014B2A-BFFF-4621-A782-16E59C0A3F4B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31014B2A-BFFF-4621-A782-16E59C0A3F4B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31014B2A-BFFF-4621-A782-16E59C0A3F4B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB877B44-88CF-4094-A1C8-690D723DD94C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB877B44-88CF-4094-A1C8-690D723DD94C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB877B44-88CF-4094-A1C8-690D723DD94C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB877B44-88CF-4094-A1C8-690D723DD94C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E5B7F0B9-75CE-41D3-BC07-5C87D406FE2F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E5B7F0B9-75CE-41D3-BC07-5C87D406FE2F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E5B7F0B9-75CE-41D3-BC07-5C87D406FE2F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E5B7F0B9-75CE-41D3-BC07-5C87D406FE2F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B4E2A16D-875F-4E2F-9DC1-CB023DF4BB0A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4E2A16D-875F-4E2F-9DC1-CB023DF4BB0A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4E2A16D-875F-4E2F-9DC1-CB023DF4BB0A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4E2A16D-875F-4E2F-9DC1-CB023DF4BB0A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5C11424F-0B87-4B6B-BF78-C5E9011C0827}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C11424F-0B87-4B6B-BF78-C5E9011C0827}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C11424F-0B87-4B6B-BF78-C5E9011C0827}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C11424F-0B87-4B6B-BF78-C5E9011C0827}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D98DC45F-5637-451F-B165-451A7225468C} = {732DF6B3-1BC0-461B-BD7F-CC3F4AD82C11}
+		{E5F6EEA7-ACC1-4B9E-A80D-C2DB6F57F9D8} = {D98DC45F-5637-451F-B165-451A7225468C}
+		{31014B2A-BFFF-4621-A782-16E59C0A3F4B} = {D98DC45F-5637-451F-B165-451A7225468C}
+		{AB877B44-88CF-4094-A1C8-690D723DD94C} = {D98DC45F-5637-451F-B165-451A7225468C}
+		{E5B7F0B9-75CE-41D3-BC07-5C87D406FE2F} = {D98DC45F-5637-451F-B165-451A7225468C}
+		{B4E2A16D-875F-4E2F-9DC1-CB023DF4BB0A} = {D98DC45F-5637-451F-B165-451A7225468C}
+		{5C11424F-0B87-4B6B-BF78-C5E9011C0827} = {F92669DD-1854-44AA-A0E1-561F6751584E}
+	EndGlobalSection
+EndGlobal
