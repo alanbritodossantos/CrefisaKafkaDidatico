@@ -1,0 +1,132 @@
+<main class="shell">
+  <section class="topbar">
+    <div>
+      <p class="eyebrow">Projeto didatico Kafka</p>
+      <h1>Solicitacao de credito Crefisa</h1>
+    </div>
+    <button class="ghost" type="button" (click)="loadLoans()" [disabled]="loading">
+      Atualizar status
+    </button>
+  </section>
+
+  <section class="flow" aria-label="Fluxo Kafka">
+    <div class="flow-step active">
+      <strong>Angular</strong>
+      <span>cliente preenche</span>
+    </div>
+    <div class="flow-step">
+      <strong>API .NET 8</strong>
+      <span>valida idempotencia</span>
+    </div>
+    <div class="flow-step">
+      <strong>SQL Outbox</strong>
+      <span>guarda o recado</span>
+    </div>
+    <div class="flow-step kafka">
+      <strong>Kafka</strong>
+      <span>topico crefisa.loan-requests</span>
+    </div>
+    <div class="flow-step">
+      <strong>Worker</strong>
+      <span>processa uma vez</span>
+    </div>
+    <div class="flow-step">
+      <strong>SQL Server</strong>
+      <span>status final</span>
+    </div>
+  </section>
+
+  <section class="grid">
+    <form class="panel" (ngSubmit)="submit()">
+      <div class="panel-header">
+        <h2>Novo pedido</h2>
+        <p>Use a mesma chave para testar idempotencia.</p>
+      </div>
+
+      <label>
+        Nome do cliente
+        <input name="customerName" [(ngModel)]="form.customerName" required>
+      </label>
+
+      <label>
+        CPF didatico
+        <input name="document" [(ngModel)]="form.document" maxlength="14" required>
+      </label>
+
+      <div class="two-columns">
+        <label>
+          Renda mensal
+          <input name="monthlyIncome" type="number" min="1" [(ngModel)]="form.monthlyIncome" required>
+        </label>
+
+        <label>
+          Valor solicitado
+          <input name="requestedAmount" type="number" min="1" [(ngModel)]="form.requestedAmount" required>
+        </label>
+      </div>
+
+      <label>
+        Parcelas
+        <input name="installments" type="number" min="1" max="84" [(ngModel)]="form.installments" required>
+      </label>
+
+      <label>
+        Idempotency-Key
+        <input name="idempotencyKey" [(ngModel)]="idempotencyKey" required>
+      </label>
+
+      <div class="actions">
+        <button class="primary" type="submit" [disabled]="submitting">
+          {{ submitting ? 'Enviando...' : 'Enviar solicitacao' }}
+        </button>
+        <button class="secondary" type="button" (click)="generateNewKey()">
+          Gerar nova chave
+        </button>
+      </div>
+
+      <p class="message" *ngIf="message">{{ message }}</p>
+      <p class="error" *ngIf="error">{{ error }}</p>
+    </form>
+
+    <section class="panel list-panel">
+      <div class="panel-header">
+        <h2>Solicitacoes</h2>
+        <p>O status muda quando o Worker consome o evento do Kafka.</p>
+      </div>
+
+      <div class="empty" *ngIf="!loading && loans.length === 0">
+        Nenhuma solicitacao encontrada.
+      </div>
+
+      <div class="loading" *ngIf="loading">Carregando...</div>
+
+      <article class="loan" *ngFor="let loan of loans; trackBy: trackById">
+        <div>
+          <h3>{{ loan.customerName }}</h3>
+          <p>CPF {{ loan.document }} | {{ loan.requestedAmount | currency:'BRL':'symbol':'1.2-2' }}</p>
+        </div>
+
+        <span class="status" [class]="statusClass(loan.status)">
+          {{ statusText(loan.status) }}
+        </span>
+
+        <dl>
+          <div>
+            <dt>Parcela</dt>
+            <dd>{{ loan.installmentValue | currency:'BRL':'symbol':'1.2-2' }}</dd>
+          </div>
+          <div>
+            <dt>Criado em</dt>
+            <dd>{{ loan.createdAt | date:'short' }}</dd>
+          </div>
+          <div>
+            <dt>Chave</dt>
+            <dd class="key">{{ loan.idempotencyKey }}</dd>
+          </div>
+        </dl>
+
+        <p class="reason" *ngIf="loan.decisionReason">{{ loan.decisionReason }}</p>
+      </article>
+    </section>
+  </section>
+</main>

@@ -1,0 +1,307 @@
+.shell {
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #005aa3;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  letter-spacing: 0;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.flow-step {
+  position: relative;
+  min-height: 86px;
+  padding: 14px;
+  border: 1px solid #d7dfeb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.flow-step strong,
+.flow-step span {
+  display: block;
+}
+
+.flow-step span {
+  margin-top: 6px;
+  color: #607089;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.flow-step.kafka {
+  border-color: #f2c84b;
+  background: #fff8df;
+}
+
+.flow-step.active {
+  border-color: #005aa3;
+  box-shadow: inset 4px 0 0 #005aa3;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 430px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  padding: 18px;
+  border: 1px solid #d7dfeb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.panel-header {
+  margin-bottom: 16px;
+}
+
+.panel-header h2 {
+  margin-bottom: 4px;
+  font-size: 1.2rem;
+}
+
+.panel-header p {
+  margin-bottom: 0;
+  color: #66758c;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 13px;
+  color: #38475f;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #c8d2e2;
+  border-radius: 6px;
+  color: #172033;
+  background: #ffffff;
+}
+
+input:focus {
+  outline: 3px solid #c9e2ff;
+  border-color: #005aa3;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.primary {
+  color: #ffffff;
+  background: #005aa3;
+}
+
+.secondary,
+.ghost {
+  color: #005aa3;
+  background: #ffffff;
+  border-color: #b7c7da;
+}
+
+.message,
+.error {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  line-height: 1.4;
+}
+
+.message {
+  color: #223f17;
+  background: #e9f7e4;
+}
+
+.error {
+  color: #821f22;
+  background: #ffe8e8;
+}
+
+.list-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.loan {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #d7dfeb;
+  border-radius: 8px;
+  background: #fbfdff;
+}
+
+.loan h3 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.loan p {
+  margin-bottom: 0;
+  color: #607089;
+}
+
+.status {
+  align-self: start;
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: #20304a;
+  background: #e9eef6;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.approved {
+  color: #0d5726;
+  background: #dff5e5;
+}
+
+.rejected {
+  color: #8c2026;
+  background: #ffe1e3;
+}
+
+.inanalysis {
+  color: #6f4b00;
+  background: #fff0c2;
+}
+
+.received {
+  color: #005aa3;
+  background: #dfefff;
+}
+
+dl {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+dt {
+  color: #6d7b90;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.key {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.reason {
+  grid-column: 1 / -1;
+  padding-top: 4px;
+  color: #38475f;
+}
+
+.empty,
+.loading {
+  padding: 20px;
+  border: 1px dashed #b7c7da;
+  border-radius: 8px;
+  color: #66758c;
+  text-align: center;
+}
+
+@media (max-width: 920px) {
+  .topbar,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    align-items: stretch;
+  }
+
+  .flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .shell {
+    width: min(100vw - 20px, 1180px);
+    padding-top: 18px;
+  }
+
+  .flow,
+  .two-columns,
+  dl {
+    grid-template-columns: 1fr;
+  }
+
+  .loan {
+    grid-template-columns: 1fr;
+  }
+}
